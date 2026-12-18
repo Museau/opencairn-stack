@@ -4,7 +4,7 @@ Before you start, complete the [shared steps](README.md#before-you-start) and [i
 
 ## Point OpenCode at the gateway
 
-We recommend the [`opencode-models-discovery`](https://github.com/yuhp/opencode-models-discovery) plugin, which reads the model list from the gateway. It's a community plugin, maintained outside OpenCairn and OpenCode. If you can't or would rather not install it, see [Without the plugin](#without-the-plugin). The setup needs one configuration file.
+Use the [`opencode-models-discovery`](https://github.com/yuhp/opencode-models-discovery) plugin, which reads the model list from the gateway. It's a community plugin, maintained outside OpenCairn and OpenCode. If you'd rather not install it, add the gateway as a custom provider: see [Custom](https://opencode.ai/docs/providers/#custom) in the OpenCode docs. The setup needs one configuration file.
 
 1. Add the `cairn` provider and the plugin to your global configuration file, `~/.config/opencode/opencode.jsonc`. Replace the model ID and limits with the values from [Find the model ID and context limit](README.md#find-the-model-id-and-context-limit).
 
@@ -87,36 +87,6 @@ opencode service start
 ```
 
 With `opencode --standalone`, export the variable in your shell instead.
-
-## Without the plugin
-
-List your model yourself in `~/.config/opencode/opencode.jsonc`:
-
-```jsonc
-{
-  "$schema": "https://opencode.ai/config.json",
-  "model": "cairn/MiniCPM5-1B",
-  "providers": {
-    "cairn": {
-      "name": "Cairn",
-      "env": ["CAIRN_API_KEY"],
-      "package": "@opencode/ai/providers/openai-compatible",
-      "settings": {
-        "baseURL": "{env:CAIRN_URL}/v1"
-      },
-      "models": {
-        "MiniCPM5-1B": {
-          "modelID": "openbmb/minicpm5-1b",
-          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
-          "limit": { "context": 65536, "output": 8192 }
-        }
-      }
-    }
-  }
-}
-```
-
-`modelID` is your model ID. The entry key, here `MiniCPM5-1B`, is the name `/models` shows. Set `limit` as in [Point OpenCode at the gateway](#point-opencode-at-the-gateway).
 
 ## Troubleshooting
 
