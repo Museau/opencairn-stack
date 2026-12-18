@@ -119,10 +119,6 @@ Codex didn't read the profile. Run with `--profile cairn`, and check the file na
 
 Codex has no catalog entry for a gateway model ID. The fallback can assume a larger context window than your model has, so check that `model_context_window` matches your model's `context_window`. If long sessions still reach the limit, set `model_auto_compact_token_limit` to compact earlier.
 
-#### The model answers but never calls tools
-
-The recipe must enable tool calls in the model server. Check `model-server-config.yaml` in the deployed recipe for a tool-call parser.
-
 ## More information
 
 - Codex docs: [Config reference](https://learn.chatgpt.com/docs/config-file/config-reference), [Advanced config](https://learn.chatgpt.com/docs/config-file/config-advanced), and [Connect to a gateway](https://learn.chatgpt.com/docs/enterprise/connect-to-a-gateway).

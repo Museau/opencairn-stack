@@ -39,7 +39,7 @@ curl -s -H "Authorization: Bearer $CAIRN_API_KEY" "$CAIRN_URL/v1/models" | jq '.
 ```
 
 - **`id`:** use it exactly as listed, for example `openbmb/minicpm5-1b`. The gateway then picks the provider. The stack configures one provider, `local`, its own model server. If you add another provider that serves the same model, pin requests with `local:openbmb/minicpm5-1b` where your harness lets you type the ID.
-- **`context_window`:** the number of tokens the model server accepts in one request. Set it on your harness so the harness can shorten the conversation before it reaches the limit.
+- **`context_window`:** the number of tokens the model server accepts in one request. Set it on your harness so the harness can compact the conversation, by summarizing earlier turns, before it reaches the limit.
 
 You can also browse them in the dashboard under **Models** ([`http://localhost:80/models`](http://localhost:80/models)). A model's page shows its limits.
 

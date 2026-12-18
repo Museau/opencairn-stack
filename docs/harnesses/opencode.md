@@ -1,6 +1,6 @@
 # OpenCode
 
-Before you start, complete the [shared steps](README.md#before-you-start) and [install OpenCode](https://opencode.ai/docs/). Run `opencode --version` to check that it's installed. You need OpenCode 2.2.6 or later. The `opencode.ai/install` script and the `opencode-ai` npm package install OpenCode 1, which this guide doesn't support.
+Before you start, complete the [shared steps](README.md#before-you-start) and [install OpenCode](https://opencode.ai/docs/). Run `opencode --version` to check that it's installed. You need OpenCode 2.2.6 or later.
 
 ## Point OpenCode at the gateway
 
@@ -140,19 +140,11 @@ OpenCode doesn't trust the certificate authority of your HTTPS stack. See [Trust
 
 Check that `models` lists your model ID. To see what the plugin found, run `/models-discovery-console` in a session. If the command is missing, OpenCode didn't load the plugin: check that `plugins` names `opencode-models-discovery` and that `modelsDiscovery` sets `enabled: true`.
 
-#### `modelsDiscovery` has no effect
-
-The configuration may use the OpenCode 1 format. OpenCode 2 reads `providers.<id>.settings.modelsDiscovery`; OpenCode 1 reads `provider.<id>.options.modelsDiscovery`.
-
 #### A new key or address has no effect
 
 The background server keeps the environment from when it started. Run the commands in step 2 of [Point OpenCode at the gateway](#point-opencode-at-the-gateway) again. Or start OpenCode with `opencode --standalone`.
 
 ### During a session
-
-#### The model answers but never calls tools
-
-The recipe must enable tool calls in the model server. Check `model-server-config.yaml` in the deployed recipe for a tool-call parser.
 
 #### The first request fails while the model starts
 

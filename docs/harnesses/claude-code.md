@@ -77,10 +77,6 @@ To keep it for every launch, add the line to your shell's startup file, such as 
 
 Do step 1 of [Point Claude Code at the gateway](#point-claude-code-at-the-gateway). An operator can allow this for all keys with `reject_user_mismatch: false` in the gateway configuration.
 
-#### `Failed to authenticate. API Error: 403 User '…' has exceeded token limit`
-
-The key is valid, but its owner reached a token limit set in the dashboard. Dollar budgets don't apply: the local model costs nothing. Before a request runs, the gateway counts the output tokens it asks for against the token limit. Claude Code asks for up to 32k for models it doesn't recognize, so a small token limit can refuse a request before the limit is reached. Lower `CLAUDE_CODE_MAX_OUTPUT_TOKENS` in the profile, or raise the limit.
-
 #### `401 Invalid API key · retrying…`
 
 `CAIRN_API_KEY` is wrong or out of date. Press `Esc`, export the right key, and start a new session. With `claude -p`, Claude Code retries without printing this error.
@@ -127,10 +123,6 @@ With `claude -p`, the same warning reads `Claude Code doesn't recognize the mode
 #### No reply, then `The upstream provider stopped responding before completing the message`
 
 The model server is too slow for Claude Code. Claude Code's first request holds about 22,000 tokens of instructions and tool definitions. On the CPU recipe, the model can't read them within the gateway's 10-minute limit. Claude Code then retries, and `Esc` doesn't stop its background requests, which also carry your message. To free the model for everyone using the stack, quit Claude Code, then wait a few minutes for the model to finish its current step, or restart the model server. For regular use, deploy a GPU recipe.
-
-#### The model answers but never calls tools
-
-The recipe must enable tool calls in the model server. Check `model-server-config.yaml` in the deployed recipe for a tool-call parser.
 
 ## More information
 

@@ -12,41 +12,18 @@ We recommend the [pi-otari](https://github.com/mozilla-ai/pi-otari) extension fr
    pi install npm:@mozilla-ai/pi-otari
    ```
 
-2. Start `pi` and run `/login otari`. Pick **Your own gateway…**, enter the value of `CAIRN_URL`, then paste your key. The extension checks the key before it saves it. It then shows `no default model is configured for provider "otari"`: step 4 selects one.
+2. Start `pi` and run `/login otari`. Pick **Your own gateway…**, enter the value of `CAIRN_URL`, then paste your key. The extension checks the key before it saves it. It then shows `no default model is configured for provider "otari"`: step 3 selects one.
 
    Pi stores the address and the key in plain text in `~/.pi/agent/auth.json`. To remove both, run `/logout` and select **Otari**.
 
-3. Set an output limit for your model in `~/.pi/agent/models.json`. Replace the model ID with the value from [Find the model ID and context limit](README.md#find-the-model-id-and-context-limit).
-
-   ```json
-   {
-     "providers": {
-       "otari": {
-         "modelOverrides": {
-           "openbmb/minicpm5-1b": {
-             "maxTokens": 8192
-           }
-         }
-       }
-     }
-   }
-   ```
-
-   | Setting | What it does |
-   |---|---|
-   | `modelOverrides` | Settings for your model. The key is your model ID. |
-   | `maxTokens` | Caps the answer length. Keep it well below your model's `context_window`, so the prompt has room. The extension reads the context limit from the gateway. The gateway reports no output limit, so Pi assumes 16k output tokens without it. |
-
-   After you deploy a different recipe, update the model ID and limit in `modelOverrides`, then open `/model` to refresh the list.
-
-4. Check the setup. Run `/model` and select your model: the status line should show `Otari → openbmb/minicpm5-1b`. Then send `Reply with exactly: gateway-ok`. A reply means Pi reaches the gateway. On a CPU recipe, the first reply takes about two to three minutes.
+3. Check the setup. Run `/model` and select your model: the status line should show `Otari → openbmb/minicpm5-1b`. Then send `Reply with exactly: gateway-ok`. A reply means Pi reaches the gateway. On a CPU recipe, the first reply takes about two to three minutes.
 
 ## Launch without logging in
 
-Instead of `/login otari`, pass the address and key when you launch Pi. Add `/api/v1` to the address:
+Instead of `/login otari`, pass the address and key when you launch Pi. Add `/v1` to the address:
 
 ```sh
-OTARI_BASE_URL="$CAIRN_URL/api/v1" OTARI_API_KEY="$CAIRN_API_KEY" pi
+OTARI_BASE_URL="$CAIRN_URL/v1" OTARI_API_KEY="$CAIRN_API_KEY" pi
 ```
 
 A stored login overrides both variables. Run `/logout` and select **Otari** first.
@@ -89,7 +66,7 @@ List your model yourself in `~/.pi/agent/models.json`:
 }
 ```
 
-`id` is your model ID. `baseUrl` is the gateway address with `/v1`. Write it in full: Pi doesn't read variables there, unlike in `apiKey`. `contextWindow` is your model's `context_window`. Set `maxTokens` as in step 3 of [Point Pi at the gateway](#point-pi-at-the-gateway).
+`id` is your model ID. `baseUrl` is the gateway address with `/v1`. Write it in full: Pi doesn't read variables there, unlike in `apiKey`. `contextWindow` is your model's `context_window`. `maxTokens` caps the answer length: keep it well below `contextWindow`, so the prompt has room.
 
 Start a session on the model:
 
@@ -109,11 +86,11 @@ The gateway rejected the key. A key stored with `/login otari` overrides `OTARI_
 
 #### `OTARI_BASE_URL must include the API prefix`
 
-Add `/api/v1` to the address: use `$CAIRN_URL/api/v1`.
+Add `/v1` to the address: use `$CAIRN_URL/v1`.
 
 #### `Otari model discovery returned HTTP 404`
 
-`OTARI_BASE_URL` has the API prefix twice. Use `$CAIRN_URL/api/v1`.
+`OTARI_BASE_URL` has the API prefix twice. Use `$CAIRN_URL/v1`.
 
 #### `OTARI_BASE_URL must use HTTPS; HTTP is allowed only for loopback hosts`
 
@@ -136,12 +113,6 @@ Run `pi update`, then restart Pi.
 #### A removed model still shows in `/model`, or a new one is missing
 
 The list is a cache. Open `/model` to refresh it.
-
-### During a session
-
-#### The model answers but never calls tools
-
-The recipe must enable tool calls in the model server. Check `model-server-config.yaml` in the deployed recipe for a tool-call parser.
 
 ## More information
 
