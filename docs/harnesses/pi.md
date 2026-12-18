@@ -4,7 +4,7 @@ Before you start, complete the [shared steps](README.md#before-you-start) and [i
 
 ## Point Pi at the gateway
 
-We recommend the [pi-otari](https://github.com/mozilla-ai/pi-otari) extension from Mozilla AI, which reads the model list from the gateway. If you can't or would rather not install it, see [Without the extension](#without-the-extension).
+Use the [pi-otari](https://github.com/mozilla-ai/pi-otari) extension from Mozilla AI, which reads the model list from the gateway and groups each run's requests into one session trace. If you'd rather not install it, add the gateway as a custom provider in `~/.pi/agent/models.json`: see [Configure a compatible endpoint](https://docs.pi.dev/latest/models#configure-a-compatible-endpoint).
 
 1. Install the extension:
 
@@ -37,44 +37,6 @@ export NODE_EXTRA_CA_CERTS="$HOME/.cairn/caddy-root.crt"
 ```
 
 To keep it for every launch, add the line to your shell's startup file.
-
-## Without the extension
-
-List your model yourself in `~/.pi/agent/models.json`:
-
-```json
-{
-  "$schema": "https://pi.dev/schemas/models.schema.json",
-  "providers": {
-    "cairn": {
-      "name": "Cairn",
-      "baseUrl": "http://localhost:80/v1",
-      "api": "openai-completions",
-      "apiKey": "$CAIRN_API_KEY",
-      "models": [
-        {
-          "id": "openbmb/minicpm5-1b",
-          "name": "MiniCPM5 1B",
-          "reasoning": true,
-          "input": ["text"],
-          "contextWindow": 65536,
-          "maxTokens": 8192
-        }
-      ]
-    }
-  }
-}
-```
-
-`id` is your model ID. `baseUrl` is the gateway address with `/v1`. Write it in full: Pi doesn't read variables there, unlike in `apiKey`. `contextWindow` is your model's `context_window`. `maxTokens` caps the answer length: keep it well below `contextWindow`, so the prompt has room.
-
-Start a session on the model:
-
-```sh
-pi --provider cairn --model openbmb/minicpm5-1b
-```
-
-Without the extension, the gateway doesn't group a run's requests into one session trace.
 
 ## Troubleshooting
 
